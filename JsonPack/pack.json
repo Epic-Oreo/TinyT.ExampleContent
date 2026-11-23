@@ -1,0 +1,61 @@
+// Example JSON content pack for TinyLib. The build copies this folder to
+// UserData/TinyLib/Packs/TinyTJsonExample/, where TinyLib loads every pack.json at startup.
+// Keys are the field names of TinyLib's definition classes (any case); see notes.md.
+{
+  "id": "TinyTJsonExample",
+
+  "items": [
+    {
+      // Like the game's jam tarts: Wheat Flour + a jam in the oven, priced from the ingredients x 1.5.
+      "id": "GlowberryJamTart",
+      "name": "Glowberry Jam Tart",
+      "valueFromIngredients": 1.5,
+      "value": 40,
+      "usableColor": "edcd9b",
+      // Drawn in text here so the example needs no PNG. Normally: "texture": "glowberry-tart.png"
+      "texture": {
+        "palette": {
+          "d": "111212", "C": "edcd9b", "k": "c4955a",
+          "j": "ffc93c", "y": "e07a1f", "w": "fff4c2"
+        },
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "................",
+          "....dddddddd....",
+          "..ddCCCCCCCCdd..",
+          ".dCCjjjjjjjjCCd.",
+          ".dCjjyjjjwjjjCd.",
+          ".dCjjjjwjjjyjCd.",
+          ".dCCjjjjjjjjCCd.",
+          ".dkCCCCCCCCCCkd.",
+          ".dkkkCkkkCkkkkd.",
+          "..ddkkkkkkkkdd..",
+          "....dddddddd....",
+          "................",
+          "................"
+        ]
+      }
+    }
+  ],
+
+  "recipes": [
+    {
+      // "Wheat Flour" is found by its English name; the jam by its full id from the other example pack.
+      "output": "GlowberryJamTart",
+      "ingredients": ["Wheat Flour", "tinytexample.glowberryjam"],
+      "station": "Oven",
+      "time": 60
+    }
+  ],
+
+  // Changing existing content. Remove the // to try them:
+  "modifyItems": [
+    // { "item": "Wheat", "set": { "value": 20 } },   // Wheat Flour and bread re-price themselves
+    // { "item": "Blueberry Jam", "set": { "itemValueMultiplier": 4 } },   // crafted items: change the multiplier
+  ],
+  "modifyPlants": [
+    // { "plant": "p_Carrot", "set": { "growthTimeInSeconds": 30 } },
+  ]
+}
