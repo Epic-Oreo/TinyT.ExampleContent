@@ -16,7 +16,7 @@ namespace TinyT.ExampleContent
       var pack = Content.CreatePack("TinyTExample");
 
       // While developing, read the PNGs straight from this project's folder instead of the copies
-      // embedded in the DLL: save a PNG, and Dev Tools > Reload Textures (or Auto) shows it in game.
+      // embedded in the DLL: save a PNG, and Settings > Reload Textures (or Auto), or /reload, shows it in game.
       // Empty in Release builds, and ignored if the folder doesn't exist, so it's safe to ship.
       pack.SourceFolder = DevPaths.ProjectDir;
 
