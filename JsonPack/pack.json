@@ -37,6 +37,12 @@
           "................"
         ]
       }
+    },
+    {
+      "id": "DoctorPep",
+      "name": "Doctor Pep",
+      "texture": "./dp.png",
+      "value": 300
     }
   ],
 
@@ -47,6 +53,12 @@
       "ingredients": ["Wheat Flour", "tinytexample.glowberryjam"],
       "station": "Oven",
       "time": 60
+    },
+    {
+      "output": "DoctorPep",
+      "ingredients": ["293abd3c-b4bf-4963-b389-724ad5cd6c5c"], // Bell Pepper
+      "station": "Keg",
+      "time": 30
     }
   ],
 

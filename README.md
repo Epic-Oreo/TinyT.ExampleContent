@@ -5,7 +5,7 @@
 An example content mod for **Tiny Terraces** using [TinyLib](https://github.com/Epic-Oreo/TinyLib). Needs `TinyLib.dll` in the game's `Mods` folder.
 
 - **Glowberry**: a producer bush drawn in code, with jam, juice and jelly recipes; the fruit also makes vinegar.
-- **Maple tree**: hand-drawn sprites (`Assets/Maple`), drops the game's logs; a tree tap gives Maple Sap, which the cooking pot turns into Maple Syrup.
+- The Maple tree, syrup, Sap Evaporator and Sap Collector used to be here; they moved to TinyExtras (`TinyExtras/Maple`).
 - **JSON pack** (`JsonPack/pack.json`): a Glowberry Jam Tart, copied to `UserData/TinyLib/Packs/TinyTJsonExample` on build.
 
 Debug builds read the PNGs straight from `Assets/` (`pack.SourceFolder`) so edits show up with TinyLib's texture reload.
