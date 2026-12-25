@@ -46,6 +46,8 @@ namespace TinyT.ExampleContent
         Station = SpecialBuildingType.CookingPot, ProductionTimeInSeconds = 240f,
       });
 
+      Guide.Register(); // pages for players in TinyLib's Guide Book
+
       // Changing the game's own content works the same way, e.g.:
       //   pack.ModifyItem("Wheat", item => item.value = 20); // Wheat Flour etc. re-price from it
       //   pack.ModifyPlant("p_Carrot", plant => plant.growthTimeInSeconds = 30);

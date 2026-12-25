@@ -58,6 +58,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ExampleContentMod.cs" />
+    <Compile Include="Guide.cs" />
     <Compile Include="ExamplePlants.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
