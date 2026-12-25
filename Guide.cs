@@ -17,7 +17,7 @@ namespace TinyT.ExampleContent
         "- Glowberry Jelly: 1 juice in the cooking pot\n" +
         "- Glowberry Jam Tart: wheat flour and jam in the oven\n" +
         "- Vinegar: berries in the useful barrel\n\n" +
-        "The shop sells glowberry seeds only after you have owned one. For now, your first has to come from a cheat, such as TinyUtility's Add Item window.");
+        "Glowberry seeds are not available in normal play yet.");
 
       TinyUI.AddGuidePage(Mod, "Doctor Pep",
         "1 bell pepper in the juice barrel makes a Doctor Pep in 30 seconds. It sells for 300 gold.\n\n" +
