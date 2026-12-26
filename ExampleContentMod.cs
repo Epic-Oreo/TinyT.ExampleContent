@@ -25,6 +25,7 @@ namespace TinyT.ExampleContent
 
       pack.AddItem(ExamplePlants.GlowberryFruit()); // standalone item, dropped by the Glowberry plant
       pack.AddPlant(ExamplePlants.Glowberry());
+      pack.AddToShop("Glowberry.seed");
 
       // Glowberry products: jam and jelly (via juice), the same chain as the game's fruit.
       pack.AddItem(ExamplePlants.GlowberryJam());
