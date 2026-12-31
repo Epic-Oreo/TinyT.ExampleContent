@@ -1,5 +1,8 @@
+using System.Collections.Generic;
+using System.Linq;
 using MelonLoader;
 using TinyLib;
+using UnityEngine;
 
 namespace TinyT.ExampleContent
 {
@@ -22,7 +25,7 @@ namespace TinyT.ExampleContent
 
       pack.AddItem(ExamplePlants.GlowberryFruit()); // standalone item, dropped by the Glowberry plant
       pack.AddPlant(ExamplePlants.Glowberry());
-      pack.AddPlant(ExamplePlants.Maple(pack));
+      pack.AddToShop("Glowberry.seed");
 
       // Glowberry products: jam and jelly (via juice), the same chain as the game's fruit.
       pack.AddItem(ExamplePlants.GlowberryJam());
@@ -44,21 +47,15 @@ namespace TinyT.ExampleContent
         Station = SpecialBuildingType.CookingPot, ProductionTimeInSeconds = 240f,
       });
 
+      Guide.Register(); // pages for players in TinyLib's Guide Book
+
       // Changing the game's own content works the same way, e.g.:
       //   pack.ModifyItem("Wheat", item => item.value = 20); // Wheat Flour etc. re-price from it
       //   pack.ModifyPlant("p_Carrot", plant => plant.growthTimeInSeconds = 30);
       // The jam tart made from Glowberry Jam is in JsonPack/pack.json, as an example of a JSON pack.
 
-      // Maple: tree tap -> Maple Sap -> cooking pot (2 sap) -> Maple Syrup.
-      pack.AddItem(ExamplePlants.MapleSap(pack));
-      pack.AddItem(ExamplePlants.MapleSyrup(pack));
-      pack.AddRecipe(new CustomRecipeDefinition
-      {
-        OutputItemId = "MapleSyrup",
-        Ingredients = new[] { "MapleSap", "MapleSap" },
-        Station = SpecialBuildingType.CookingPot,
-        ProductionTimeInSeconds = 30f,
-      });
+      // The Maple tree, its syrup, the Sap Evaporator and the Sap Collector moved to TinyExtras
+      // (TinyExtras/Maple/Maple.cs), which shows machines with their own art, menu labels and class.
     }
   }
 }

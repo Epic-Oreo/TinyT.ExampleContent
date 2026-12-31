@@ -8,7 +8,6 @@ namespace TinyT.ExampleContent
   /// <summary>
   /// Example plants for TinyLib.
   ///  * Glowberry: a berry bush drawn in code (no image files). A producer: pluck it for berries 3 times, then harvest.
-  ///  * Maple: a tree using PNGs embedded in this DLL. Drops the game's Logs; tree taps give Maple Syrup.
   /// </summary>
   public static class ExamplePlants
   {
@@ -28,91 +27,6 @@ namespace TinyT.ExampleContent
       { 'c', TextureSources.Hex("f2ecd8") }, // label / cloth
       { 'j', TextureSources.Hex("ffe08a") }, // jelly (clear, lighter than jam)
     };
-
-    // Existing game items (Item.Id values from the game's item list).
-    private const string GameLogItemId = "3d0ccbc0-1656-47dd-bb17-5c153d20dffb";        // "Log"
-
-    /// <summary>
-    /// Maple: a tree that turns red as it grows. Chop it for the game's Logs (plus saplings back),
-    /// or put a tree tap on it for Maple Sap, which the cooking pot boils down into Maple Syrup.
-    /// Art is in Assets/Maple (embedded in the DLL), including the sapling packet seed-bag.png.
-    /// </summary>
-    public static CustomPlantDefinition Maple(ContentPack pack)
-    {
-      return new CustomPlantDefinition
-      {
-        Id = "Maple",
-        DisplayName = "Maple Tree",
-        SeedWord = "Sapling",
-        SeedDescription = "Grows a maple tree. Tap it for syrup, or chop it for logs.",
-        PollenType = Manager.PollenType.Tree,
-        RustleType = RustleType.Bush,
-
-        // Stage-1..6 are complete images (trunk and shadow drawn in). The grown tree is split like
-        // the game's own trees: full-top falls when chopped, full-stump stays behind it, and
-        // full-shadow sits on the ground. Those three go on the same 27x53 canvas as full.png
-        // so they line up.
-        GrowthTextures = new[]
-        {
-          pack.EmbeddedTexture("Assets/Maple/Stage-1.png"),
-          pack.EmbeddedTexture("Assets/Maple/Stage-2.png"),
-          pack.EmbeddedTexture("Assets/Maple/Stage-3.png"),
-          pack.EmbeddedTexture("Assets/Maple/Stage-4.png"),
-          pack.EmbeddedTexture("Assets/Maple/Stage-5.png"),
-          pack.EmbeddedTexture("Assets/Maple/Stage-6.png"),
-          MapleFullPart(pack, "full-top", 0, 0),
-        },
-        TrunkTexture = MapleFullPart(pack, "full-stump", 5, 44),
-        ShadowTexture = MapleFullPart(pack, "full-shadow", 1, 46),
-        // TrunkFromStage is left at -1 (the last stage), so only the grown tree uses the separate stump and shadow.
-        SeedTexture = pack.EmbeddedTexture("Assets/Maple/seed-bag.png"),
-
-        CropItemId = GameLogItemId,
-        SapItemId = "MapleSap", // the custom item below, in the same pack
-
-        GrowthTimeInSeconds = 240f,
-        WaterAmount = 2,
-        CropYieldMin = 3, // logs per trunk segment
-        CropYieldMax = 4,
-        SeedReturnMin = 1, // saplings per trunk segment
-        SeedReturnMax = 1,
-        SeedValue = 12,
-        SeedCost = 24,
-      };
-    }
-
-    /// <summary>One layer of the grown maple, placed where it sits in full.png (27x53).</summary>
-    private static Func<Texture2D> MapleFullPart(ContentPack pack, string file, int x, int y)
-    {
-      return TextureSources.OnCanvas(pack.EmbeddedTexture($"Assets/Maple/{file}.png"), 27, 53, x, y);
-    }
-
-    /// <summary>What a tree tap on the Maple produces. Boil two in the cooking pot for Maple Syrup.</summary>
-    public static CustomItemDefinition MapleSap(ContentPack pack)
-    {
-      return new CustomItemDefinition
-      {
-        Id = "MapleSap",
-        DisplayName = "Maple Sap",
-        Description = "Thin, sweet sap from a maple tree. Boil it down in a cooking pot.",
-        Texture = pack.EmbeddedTexture("Assets/maple-sap.png"),
-        Value = 8,
-      };
-    }
-
-    /// <summary>Made from Maple Sap in the cooking pot (see ExampleContentMod).</summary>
-    public static CustomItemDefinition MapleSyrup(ContentPack pack)
-    {
-      return new CustomItemDefinition
-      {
-        Id = "MapleSyrup",
-        DisplayName = "Maple Syrup",
-        Description = "Rich syrup boiled down from maple sap.",
-        Texture = pack.EmbeddedTexture("Assets/maple-syrup.png"),
-        Value = 24,                 // fallback
-        ValueFromIngredients = 1.5f, // (8 + 8) x 1.5 = 24, priced like the game's jams
-      };
-    }
 
     // ---- Glowberry products, following the game's own fruit chain ------------------------------
     //   Glowberry -> cooking pot (240 s) -> Glowberry Jam    (value = berry x 2.5, like the game's jams)
